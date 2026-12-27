@@ -1,4 +1,7 @@
-.env
-**/postgres/data/
-**/__pycache__/
+__pycache__/
 *.pyc
+**/logs/
+**/target/
+**/dbt_packages/
+**/postgres/data/
+.env

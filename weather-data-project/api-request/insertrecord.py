@@ -1,4 +1,4 @@
-from apirequest import mock_fetch_data
+from apirequest import mock_fetch_data, fetch_data
 import psycopg2
 
 #print(mock_fetch_data())
@@ -7,8 +7,8 @@ def connect_to_db():
     print("Connecting to Posgresql database...")
     try:
         conn = psycopg2.connect(
-            host='localhost',
-            port=5050,
+            host='db',
+            port=5432,
             database='db',
             user='db_user',
             password='db_password'
@@ -73,12 +73,14 @@ def insert_data(conn, data):
 
 def main():
     try:
-        data = mock_fetch_data()
+        #data = mock_fetch_data()
+        data = fetch_data()
         conn = connect_to_db()
         create_table(conn)
         insert_data(conn, data)
     except Exception as e:
         print(f"error in process {e}")
+        raise
     finally:
         if 'conn' in locals():
             conn.close()
