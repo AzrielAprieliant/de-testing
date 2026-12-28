@@ -5,3 +5,18 @@ __pycache__/
 **/dbt_packages/
 **/postgres/data/
 .env
+# Python
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# dbt & Airflow generated files
+**/dbt/logs/
+**/dbt/my_project/logs/
+**/dbt/my_project/target/
+**/airflow/logs/
+
+# Database local data (jika ada)
+**/postgres/data/
